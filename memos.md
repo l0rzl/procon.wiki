@@ -1,13 +1,13 @@
 # memoranda
-## これは備忘録かな
+## こちらは備忘録かな
 
-ただいまWiki操作練習中  
-このページもね
+ただいまWiki操作の練習中  
+このページもそう
 
 ***
 
 ## 折角なのでネタを１つ
-### GitpodではRubyのdebugがうまく動かない件
+### GitpodでRubyのdebugがうまく動かない件について
 *launch.json* の標準設定はこんな具合
 ```json
   {
@@ -21,7 +21,8 @@
 ```
 
 それでdebugを開始するとエラーが出て動かない。  
-※もちろんgemやVS Code Extensionsは導入済み
+workspace-full, gitpod-io/rails_sample_app, thepracticaldev/dev.to のいずれも同様  
+当然gem(debase,ruby-debug-ide)やVSCode Extensionsも導入済み。  
 * ``"useBundler": true`` の場合  
 > /home/gitpod/.rvm/gems/ruby-2.6.5/gems/bundler-2.1.4/lib/bundler/spec_set.rb:86:in `block in materialize': Could not find rake-13.0.1 in any of the sources (Bundler::GemNotFound)
 
@@ -29,8 +30,8 @@
 > /home/gitpod/.rvm/rubies/ruby-2.6.5/lib/ruby/site_ruby/2.6.0/rubygems.rb:284:in `find_spec_for_exe': can't find gem ruby-debug-ide (>= 0.a) with executable rdebug-ide (Gem::GemNotFoundException)
   
 
-エラーを解決するには *launch.json* (※上述の構文) にこれを1行追加しよう。  
+ではどうするかというと、 *launch.json* (※上述の設定項目) にこれを1行追加するとエラーは解消する。  
 ``   "env": {"GEM_HOME":"/workspace/.rvm"}, ``
 
-たったこれだけのために半日無駄にしたよ。
+ご参考まで。
 
